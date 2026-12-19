@@ -1,4 +1,4 @@
-// ======== Rotary encoder (push31) ========
+// ======== Rotary encoder (push31, push61) ========
 // Quadrature state machine from v1: a detent counts once the encoder returns to
 // the rest state (3) after passing through at least 3 of the 4 states in one
 // direction (one may be missed if we did not sample fast enough).
@@ -29,7 +29,7 @@ static void encStep(int8_t dir) {
   if (v > 127) v = 127;
   if ((uint8_t)v == encValue) return;
   encValue = (uint8_t)v;
-  sendCtlChange(midiChannel, encCC, encValue);
+  midiCC(midiChannel, encCC, encValue);
   ledWheel(ENCODER_NEO, encValue * 2);
   ledsShow();
 }

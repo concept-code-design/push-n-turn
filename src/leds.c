@@ -17,6 +17,10 @@ static __xdata uint32_t flashUntil = 0;
 void ledsInit(void) {
   pinMode(NEO_PIN, OUTPUT);
   digitalWrite(NEO_PIN, LOW);
+  // The pin idles high after reset; its falling edge looks like a stray bit to the
+  // pixels, which would shift the first frame (pixel 1 lights green). Hold the line
+  // low for a WS2812 reset (> 280 us) first.
+  delayMicroseconds(300);
   ledsClear();
 }
 

@@ -59,8 +59,8 @@
 <body>
 <div class="wrap">
   <h1>Push-n-Turn — Configuration</h1>
-  <p class="sub">Set what each key sends, the encoder CC and the MIDI channel for the <strong>Push&amp;Turn 31</strong>
-     and <strong>Push 4</strong>. Web-MIDI tool — open in <strong>Chrome</strong> or <strong>Edge</strong> (macOS, Windows or Linux).</p>
+  <p class="sub">Set what each key sends, the encoder CC and the MIDI channel for the <strong>Push&amp;Turn 31</strong>,
+     <strong>Push&amp;Turn 61</strong> and <strong>Push 4</strong>. Web-MIDI tool — open in <strong>Chrome</strong> or <strong>Edge</strong> (macOS, Windows or Linux).</p>
 
   <div id="unsupported" class="banner err hidden">
     This browser does not expose the <strong>Web MIDI API</strong>. Please open this file in Google Chrome or
@@ -88,6 +88,7 @@
       <div class="row" style="width:auto">
         <select id="layoutSel" style="width:auto" title="Detected automatically when reading from the device">
           <option value="31">Push&amp;Turn 31</option>
+          <option value="61">Push&amp;Turn 61</option>
           <option value="4">Push 4</option>
         </select>
         <span class="pill" id="fwPill">firmware —</span>
@@ -152,6 +153,8 @@ const CC_ENC = 40, CC_SETCHAN = 50, CC_SETSTEPS = 60, CC_SETVEL = 70;
 const DEVICES = {
   31: {name:"Push&Turn 31", keys:["Key 1","Key 2","Key 3","Encoder push"], encoder:true,
        def:{types:[1,1,1,2], data:[60,62,64,20], enc:21, steps:2, chan:0, vel:127}},
+  61: {name:"Push&Turn 61", keys:["Key 1","Key 2","Key 3","Key 4","Key 5","Key 6","Encoder push"], encoder:true,
+       def:{types:[1,1,1,1,1,1,2], data:[60,62,64,65,67,69,20], enc:21, steps:2, chan:0, vel:127}},
   4:  {name:"Push 4", keys:["Key 1","Key 2","Key 3","Key 4"], encoder:false,
        def:{types:[1,1,1,1], data:[60,62,64,65], enc:21, steps:2, chan:0, vel:127}},
 };

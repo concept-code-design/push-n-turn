@@ -1,5 +1,5 @@
 // ===================================================================================
-// Project:   Push-n-Turn family (push31, push4)
+// Project:   Push-n-Turn family (push31, push4, push61)
 // Version:   v2.0
 // Year:      2025
 // Author:    Ronald Leenes
@@ -24,8 +24,15 @@
 #include "device_push31.h"
 #elif defined(DEVICE_PUSH4)
 #include "device_push4.h"
+#elif defined(DEVICE_PUSH61)
+#include "device_push61.h"
 #else
-#error "No device selected: build with -DDEVICE_PUSH31 or -DDEVICE_PUSH4 (see platformio.ini)"
+#error "No device selected: build with -DDEVICE_PUSH31, -DDEVICE_PUSH4 or -DDEVICE_PUSH61 (see platformio.ini)"
+#endif
+
+#define NO_ROW        0xFF          // KEY_ROWS entry of a key wired straight to its pin
+#ifndef HAS_TRS_MIDI
+#define HAS_TRS_MIDI  0
 #endif
 
 #define FW_VERSION    20            // v2.0
@@ -91,3 +98,9 @@ void ledsUpdate(void);
 
 // ---- midi.c ----
 void onCTLChange(uint8_t ch, uint8_t num, uint8_t val);
+
+// ---- midi_out.c: play messages to USB and, on push61, the TRS jack ----
+void midiOutInit(void);
+void midiNoteOn(uint8_t ch, uint8_t note, uint8_t vel);
+void midiNoteOff(uint8_t ch, uint8_t note);
+void midiCC(uint8_t ch, uint8_t num, uint8_t val);
